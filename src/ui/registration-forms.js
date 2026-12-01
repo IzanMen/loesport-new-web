@@ -17,7 +17,7 @@ const CONFIRMATION_WEBHOOK_ENDPOINT =
   import.meta.env.VITE_CONFIRMATION_WEBHOOK_ENDPOINT || DEFAULT_CONFIRMATION_WEBHOOK_ENDPOINT;
 const CONFIRMATION_WEBHOOK_TOKEN =
   import.meta.env.VITE_CONFIRMATION_WEBHOOK_TOKEN || "ASDFLMKÑDASF134KJNÑNÑ413NÑKNÑLK34M56";
-const CONFIRMATION_FORM_TYPES = new Set(["inscripcion", "preinscripcion"]);
+const CONFIRMATION_FORM_TYPES = new Set(["inscripcion", "preinscripcion", "licencias"]);
 
 export const FORM_DEFINITIONS = {
   inscripcion: {
@@ -652,6 +652,15 @@ export const FORM_DEFINITIONS = {
             label: "TELEFONO DE CONTACTO",
             required: true,
             autocomplete: "tel",
+          },
+          {
+            type: "email",
+            entry: "contact-email",
+            key: "contact_email",
+            label: "Correo electrónico de contacto",
+            required: true,
+            autocomplete: "email",
+            help: "Enviaremos a este correo la confirmación automática del formulario.",
           },
         ],
       },

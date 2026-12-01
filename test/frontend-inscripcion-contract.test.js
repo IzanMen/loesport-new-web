@@ -79,6 +79,7 @@ const LICENCIAS_ANSWER_KEYS = [
   "participant_city_province",
   "participant_nationality",
   "contact_phone",
+  "contact_email",
   "payment_method",
   "bank_details",
   "direct_debit_authorization",
@@ -171,6 +172,7 @@ test("la solicitud de licencia envía todas sus respuestas con claves semántica
     .map((match) => match[1]);
   assert.deepEqual(definitionKeys, LICENCIAS_ANSWER_KEYS);
   assert.equal(new Set(definitionKeys).size, LICENCIAS_ANSWER_KEYS.length);
+  assert.match(registrationForms, /CONFIRMATION_FORM_TYPES = new Set\(\["inscripcion", "preinscripcion", "licencias"\]\)/);
 });
 
 test("la solicitud de equipación consolida el pedido y usa claves semánticas", async () => {

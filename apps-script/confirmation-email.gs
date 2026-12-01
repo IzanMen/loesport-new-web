@@ -1,6 +1,6 @@
 const EXPECTED_TOKEN = "ASDFLMKÑDASF134KJNÑNÑ413NÑKNÑLK34M56";
 const CLUB_REPLY_TO = "loesport@gmail.com";
-const ALLOWED_FORM_TYPES = new Set(["inscripcion", "preinscripcion"]);
+const ALLOWED_FORM_TYPES = new Set(["inscripcion", "preinscripcion", "licencias"]);
 const MAX_SUMMARY_ROWS = 18;
 
 function jsonResponse(payload) {
