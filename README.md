@@ -168,14 +168,21 @@ carpeta privada de inscripciones; puede separarse con
 
 El formulario de licencias se registra en el documento configurado mediante
 `GOOGLE_SHEETS_LICENCIAS_SPREADSHEET_ID`. La pestaña visible `Llicències`
-contiene el trámite, ámbito y categoría, los datos personales, los nombres de
-los archivos adjuntos (impreso firmado, DNI/NIE y empadronamiento), la forma de
+contiene el trámite, ámbito y categoría, la ampliación Plus y su cobertura, los
+datos personales, los nombres de los archivos adjuntos, la forma de
 pago, observaciones y consentimientos, además de los enlaces privados a la
 captura y a su carpeta de Drive, donde se guardan los archivos. El estado
 técnico se conserva en `_Llicències sistema` y el correo solo se envía después
 de persistir la solicitud. Por defecto reutiliza la carpeta privada de
 inscripciones; puede separarse con `GOOGLE_DRIVE_LICENCIAS_FOLDER_ID` y
 `GOOGLE_DRIVE_LICENCIAS_SHARED_DRIVE_ID`.
+
+Para actualizar una hoja de licencias con esquema v1, ejecuta
+`node scripts/migrate-licencias-plus.mjs` con `GOOGLE_SHEETS_LICENCIAS_SPREADSHEET_ID`
+y credenciales ADC. La vista previa muestra cuántas ampliaciones recuperará.
+Con los envíos en pausa, añade `--apply` para insertar las dos columnas en ambas
+pestañas y recuperar las respuestas por ID de envío. Habilita los envíos con el
+servidor actualizado tras comprobar que la migración ha terminado.
 
 Para conservar la deduplicación y los reintentos sin ensuciar la vista, la API
 mantiene esos datos en `_Inscripciones sistema`, una pestaña oculta. Al desplegar

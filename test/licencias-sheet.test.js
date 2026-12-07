@@ -80,8 +80,14 @@ function driveArchive() {
 test("define una vista de licencias y una pestaña técnica separada", () => {
   assert.equal(DEFAULT_LICENCIAS_SHEET_NAME, "Llicències");
   assert.equal(DEFAULT_LICENCIAS_SYSTEM_SHEET_NAME, "_Llicències sistema");
-  assert.equal(LICENCIAS_SHEET_COLUMNS.length, 41);
-  assert.equal(LICENCIAS_PUBLIC_COLUMNS.length, 24);
+  assert.equal(LICENCIAS_SHEET_COLUMNS.length, 43);
+  assert.equal(LICENCIAS_PUBLIC_COLUMNS.length, 26);
+  assert.deepEqual(LICENCIAS_PUBLIC_HEADERS.slice(4, 6), [
+    "Ampliación trail-running (Plus)", "Cobertura del suplemento Plus",
+  ]);
+  assert.deepEqual(LICENCIAS_PUBLIC_HEADERS.slice(10, 12), [
+    "DNI/NIE · parte delantera", "DNI/NIE · parte trasera",
+  ]);
   assert.equal(LICENCIAS_SHEET_HEADERS[0], "ID de envío");
   assert.equal(LICENCIAS_PUBLIC_HEADERS[0], "Fecha y hora de recepción");
   assert.equal(LICENCIAS_PUBLIC_HEADERS[1], "Trámite solicitado");
@@ -112,6 +118,7 @@ test("mapea la licencia, guarda los adjuntos y publica los enlaces privados", ()
   const publicRow = buildLicenciasPublicRow(record);
   assert.equal(publicRow[0], "25/11/2026 16:31:00");
   assert.equal(publicRow[1], "Renovación · Estándar");
+  assert.deepEqual(publicRow.slice(4, 6), ["Sí, solicito la ampliación Plus", "Europeo"]);
   assert.equal(publicRow.at(-2), archive.snapshot.url);
   assert.equal(publicRow.at(-1), archive.folder.url);
 });
